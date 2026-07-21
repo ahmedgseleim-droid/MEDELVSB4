@@ -58,6 +58,7 @@ router.post("/records", async (req, res): Promise<void> => {
   const [record] = await db.insert(recordsTable).values({
     submittedBy: user.username,
     patientName: parsed.data.patientName ?? "",
+    hospitalName: (parsed.data as any).hospitalName ?? "",
     dob: parsed.data.dob ?? "",
     phone: parsed.data.phone ?? "",
     serial: parsed.data.serial ?? "",
@@ -128,6 +129,7 @@ router.put("/records/:id", async (req, res): Promise<void> => {
   const now = new Date();
   const setFields: Record<string, unknown> = {
     patientName: parsed.data.patientName ?? "",
+    hospitalName: (parsed.data as any).hospitalName ?? "",
     dob: parsed.data.dob ?? "",
     phone: parsed.data.phone ?? "",
     serial: parsed.data.serial ?? "",

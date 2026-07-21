@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const recordSchema = z.object({
   patientName: z.string().optional(),
+  hospitalName: z.string().optional(),
   dob: z.string().optional(),
   phone: z.string().optional(),
   serial: z.string().optional(),
@@ -37,6 +38,7 @@ export type RecordFormValues = z.infer<typeof recordSchema>;
 
 export const defaultRecordValues: RecordFormValues = {
   patientName: "",
+  hospitalName: "",
   dob: "",
   phone: "",
   serial: "",

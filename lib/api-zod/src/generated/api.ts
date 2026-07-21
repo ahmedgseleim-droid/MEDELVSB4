@@ -17,6 +17,7 @@ export const ListRecordsResponseItem = zod.object({
   "createdAt": zod.string().or(zod.date()).optional(),
   "firstResolvedAt": zod.string().or(zod.date()).nullable().optional(),
   "patientName": zod.string().optional(),
+  "hospitalName": zod.string().optional(),
   "dob": zod.string().optional(),
   "phone": zod.string().optional(),
   "serial": zod.string().optional(),
@@ -47,6 +48,7 @@ export const ListRecordsResponse = zod.array(ListRecordsResponseItem)
  */
 export const CreateRecordBody = zod.object({
   "patientName": zod.string().optional(),
+  "hospitalName": zod.string().optional(),
   "dob": zod.string().optional(),
   "phone": zod.string().optional(),
   "serial": zod.string().optional(),
@@ -82,6 +84,7 @@ export const GetRecordResponse = zod.object({
   "createdAt": zod.string().or(zod.date()).optional(),
   "firstResolvedAt": zod.string().or(zod.date()).nullable().optional(),
   "patientName": zod.string().optional(),
+  "hospitalName": zod.string().optional(),
   "dob": zod.string().optional(),
   "phone": zod.string().optional(),
   "serial": zod.string().optional(),
@@ -115,6 +118,7 @@ export const UpdateRecordParams = zod.object({
 
 export const UpdateRecordBody = zod.object({
   "patientName": zod.string().optional(),
+  "hospitalName": zod.string().optional(),
   "dob": zod.string().optional(),
   "phone": zod.string().optional(),
   "serial": zod.string().optional(),
@@ -143,6 +147,7 @@ export const UpdateRecordResponse = zod.object({
   "createdAt": zod.string().or(zod.date()).optional(),
   "firstResolvedAt": zod.string().or(zod.date()).nullable().optional(),
   "patientName": zod.string().optional(),
+  "hospitalName": zod.string().optional(),
   "dob": zod.string().optional(),
   "phone": zod.string().optional(),
   "serial": zod.string().optional(),

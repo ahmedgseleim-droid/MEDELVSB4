@@ -68,6 +68,7 @@ const ADHEAR_RESOLVED_HOW_OPTIONS = [
 
 const defaultAdhearValues: RecordFormValues = {
   patientName: "",
+  hospitalName: "",
   dob: "",
   phone: "",
   serial: "",
@@ -290,6 +291,7 @@ export function AdhearForm({
     if (editingRecord) {
       form.reset({
         patientName: editingRecord.patientName || "",
+        hospitalName: (editingRecord as any).hospitalName || "",
         dob: editingRecord.dob || "",
         phone: editingRecord.phone || "",
         serial: editingRecord.serial || "",
@@ -392,6 +394,9 @@ export function AdhearForm({
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <FormField control={form.control} name="patientName" render={({ field }) => (
                   <FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={form.control} name="hospitalName" render={({ field }) => (
+                  <FormItem><FormLabel>Hospital / Clinic Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="dob" render={({ field }) => (
                   <FormItem><FormLabel>Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>

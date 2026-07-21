@@ -207,6 +207,7 @@ function buildPrintHtml(record: Record, rowNumber: number, isAdhear: boolean): s
   ${section("Patient & Device Information", `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;">
       ${infoRow("Patient Name", record.patientName)}
+      ${infoRow("Hospital / Clinic", record.hospitalName ?? "")}
       ${infoRow("Date of Birth", record.dob)}
       ${infoRow("Contact Phone", record.phone)}
       ${infoRow("Serial Number", record.serial)}
@@ -322,6 +323,7 @@ export function PatientReportModal({ record, rowNumber, onClose }: PatientReport
           <Section title="Patient & Device Information">
             <div className="grid grid-cols-2 gap-x-6 gap-y-1">
               <InfoRow label="Patient Name" value={record.patientName} />
+              <InfoRow label="Hospital / Clinic" value={(record as any).hospitalName} />
               <InfoRow label="Date of Birth" value={record.dob} />
               <InfoRow label="Contact Phone" value={record.phone} />
               <InfoRow label="Serial Number" value={record.serial} />

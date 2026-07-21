@@ -8,6 +8,7 @@ export const recordsTable = pgTable("records", {
   firstResolvedAt: timestamp("first_resolved_at"),
   submittedBy: text("submitted_by").notNull().default(""),
   patientName: text("patient_name").notNull().default(""),
+  hospitalName: text("hospital_name").notNull().default(""),
   dob: text("dob").notNull().default(""),
   phone: text("phone").notNull().default(""),
   serial: text("serial").notNull().default(""),

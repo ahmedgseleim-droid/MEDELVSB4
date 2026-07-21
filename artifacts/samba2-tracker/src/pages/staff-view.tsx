@@ -17,7 +17,7 @@ import { PatientReportModal } from "@/components/patient-report-modal";
 import { ContactFooter } from "@/components/contact-footer";
 import { clearStoredToken } from "@/lib/auth";
 
-type Record = { id: number; patientName: string; dob: string; phone: string; serial: string; implant: string; issueDescription: string; conditions: string; problemFirstOccurred?: string; occurrenceFrequency?: string; specificConditions?: string; skin: string[]; visual: string[]; audio: string[]; physical: string[]; accessory: string[]; connectivity: string[]; steps: string[]; resolved: string; resolvedHow: string; nextAction: string; contactName: string; contactEmail: string; };
+type Record = { id: number; patientName: string; hospitalName?: string; dob: string; phone: string; serial: string; implant: string; issueDescription: string; conditions: string; problemFirstOccurred?: string; occurrenceFrequency?: string; specificConditions?: string; skin: string[]; visual: string[]; audio: string[]; physical: string[]; accessory: string[]; connectivity: string[]; steps: string[]; resolved: string; resolvedHow: string; nextAction: string; contactName: string; contactEmail: string; };
 type FormMode = "samba2" | "adhear";
 
 interface StaffViewProps {
@@ -129,6 +129,7 @@ export default function StaffView({ username }: StaffViewProps) {
                 <TableRow>
                   <TableHead>#</TableHead>
                   <TableHead>Patient</TableHead>
+                  <TableHead>Hospital</TableHead>
                   <TableHead>DOB</TableHead>
                   <TableHead>Phone</TableHead>
                   <TableHead>Serial</TableHead>
@@ -145,13 +146,13 @@ export default function StaffView({ username }: StaffViewProps) {
               <TableBody>
                 {isLoading ? (
                   <TableRow>
-                    <TableCell colSpan={10} className="h-24 text-center">
+                    <TableCell colSpan={14} className="h-24 text-center">
                       <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : !records?.length ? (
                   <TableRow>
-                    <TableCell colSpan={10} className="h-24 text-center" style={{ color: "#979594" }}>
+                    <TableCell colSpan={14} className="h-24 text-center" style={{ color: "#979594" }}>
                       No records yet — submit your first record above
                     </TableCell>
                   </TableRow>
@@ -160,6 +161,7 @@ export default function StaffView({ username }: StaffViewProps) {
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{i + 1}</TableCell>
                       <TableCell className="whitespace-nowrap">{r.patientName}</TableCell>
+                      <TableCell className="whitespace-nowrap">{r.hospitalName || "—"}</TableCell>
                       <TableCell className="whitespace-nowrap">{r.dob}</TableCell>
                       <TableCell className="whitespace-nowrap">{r.phone}</TableCell>
                       <TableCell className="whitespace-nowrap">{r.serial}</TableCell>

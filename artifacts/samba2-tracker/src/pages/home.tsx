@@ -114,7 +114,7 @@ export default function Home() {
 
     if (formMode === "samba2") {
       headers = [
-        "#", "Patient Name", "DOB", "Phone", "Serial", "Implant Type",
+        "#", "Patient Name", "Hospital/Clinic", "DOB", "Phone", "Serial", "Implant Type",
         "Issue Description", "First Occurred", "Frequency", "Specific Conditions",
         "Skin Issues", "Visual Inspection", "Audio Issues", "Physical Issues",
         "Accessory Issues", "Connectivity Issues", "Steps Taken",
@@ -123,7 +123,7 @@ export default function Home() {
       ];
       rows = records.map((r, i) => [
         i + 1,
-        escape(r.patientName), escape(r.dob), escape(r.phone),
+        escape(r.patientName), escape((r as any).hospitalName), escape(r.dob), escape(r.phone),
         escape(r.serial), escape(r.implant),
         escape(r.issueDescription),
         escape((r as any).problemFirstOccurred),
@@ -136,7 +136,7 @@ export default function Home() {
       ].join(","));
     } else {
       headers = [
-        "#", "Patient Name", "DOB", "Phone", "Serial",
+        "#", "Patient Name", "Hospital/Clinic", "DOB", "Phone", "Serial",
         "Device Issue Description", "First Occurred", "Frequency", "Specific Conditions",
         "Audio Quality Issues", "Physical Device Issues",
         "Connectivity Issues", "Other Issues",
@@ -146,7 +146,7 @@ export default function Home() {
       ];
       rows = records.map((r, i) => [
         i + 1,
-        escape(r.patientName), escape(r.dob), escape(r.phone), escape(r.serial),
+        escape(r.patientName), escape((r as any).hospitalName), escape(r.dob), escape(r.phone), escape(r.serial),
         escape(r.issueDescription),
         escape((r as any).problemFirstOccurred),
         escape((r as any).occurrenceFrequency),
@@ -323,7 +323,7 @@ function Samba2Table({
   onDelete: (id: number) => void;
   onPrint: (r: Record, rowNumber: number) => void;
 }) {
-  const COLS = 25;
+  const COLS = 26;
   return (
     <Table>
       <TableHeader>
@@ -331,6 +331,7 @@ function Samba2Table({
           {/* Patient & Device Info */}
           <TableHead className="w-12 whitespace-nowrap">#</TableHead>
           <TableHead className="whitespace-nowrap">Patient</TableHead>
+          <TableHead className="whitespace-nowrap">Hospital</TableHead>
           <TableHead className="whitespace-nowrap">DOB</TableHead>
           <TableHead className="whitespace-nowrap">Phone</TableHead>
           <TableHead className="whitespace-nowrap">Serial</TableHead>
@@ -384,6 +385,7 @@ function Samba2Table({
               {/* Patient & Device Info */}
               <TableCell className="font-medium whitespace-nowrap">{i + 1}</TableCell>
               <TableCell className="whitespace-nowrap">{r.patientName ?? "—"}</TableCell>
+              <TableCell className="whitespace-nowrap">{(r as any).hospitalName ?? "—"}</TableCell>
               <TableCell className="whitespace-nowrap">{r.dob ?? "—"}</TableCell>
               <TableCell className="whitespace-nowrap">{r.phone ?? "—"}</TableCell>
               <TableCell className="whitespace-nowrap">{r.serial ?? "—"}</TableCell>
@@ -469,7 +471,7 @@ function AdhearTable({
   onDelete: (id: number) => void;
   onPrint: (r: Record, rowNumber: number) => void;
 }) {
-  const COLS = 23;
+  const COLS = 24;
   return (
     <Table>
       <TableHeader>
@@ -477,6 +479,7 @@ function AdhearTable({
           {/* Patient Info */}
           <TableHead className="w-12 whitespace-nowrap">#</TableHead>
           <TableHead className="whitespace-nowrap">Patient</TableHead>
+          <TableHead className="whitespace-nowrap">Hospital</TableHead>
           <TableHead className="whitespace-nowrap">DOB</TableHead>
           <TableHead className="whitespace-nowrap">Phone</TableHead>
           <TableHead className="whitespace-nowrap">Serial</TableHead>
@@ -527,6 +530,7 @@ function AdhearTable({
               {/* Patient Info */}
               <TableCell className="font-medium whitespace-nowrap">{i + 1}</TableCell>
               <TableCell className="whitespace-nowrap">{r.patientName ?? "—"}</TableCell>
+              <TableCell className="whitespace-nowrap">{(r as any).hospitalName ?? "—"}</TableCell>
               <TableCell className="whitespace-nowrap">{r.dob ?? "—"}</TableCell>
               <TableCell className="whitespace-nowrap">{r.phone ?? "—"}</TableCell>
               <TableCell className="whitespace-nowrap">{r.serial ?? "—"}</TableCell>

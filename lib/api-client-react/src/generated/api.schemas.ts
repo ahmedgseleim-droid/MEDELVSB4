@@ -11,6 +11,7 @@ export interface HealthStatus {
 
 export interface RecordInput {
   patientName?: string;
+  hospitalName?: string;
   dob?: string;
   phone?: string;
   serial?: string;
