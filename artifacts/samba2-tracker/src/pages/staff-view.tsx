@@ -59,9 +59,12 @@ export default function StaffView({ username }: StaffViewProps) {
       {/* Header */}
       <div className="mb-8 flex items-start justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: "#C60C30" }}>
-            MEDEL — Device Tracker
-          </h1>
+          <div className="flex items-center gap-4">
+            <img src={`${import.meta.env.BASE_URL}medel-logo.png`} alt="MED-EL" className="h-12 w-auto" />
+            <h1 className="text-4xl font-bold tracking-tight" style={{ color: "#C60C30" }}>
+              MEDEL — Device Tracker
+            </h1>
+          </div>
           <p className="mt-1 text-sm" style={{ color: "#646464" }}>
             Logged in as <span className="font-semibold" style={{ color: "#0D0D0D" }}>{username}</span>
             {" "}— you can see and edit your own records only

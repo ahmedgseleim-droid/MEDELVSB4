@@ -34,13 +34,13 @@ export function PasswordGate({ onSuccess }: PasswordGateProps) {
         <div className="bg-white rounded-2xl shadow-xl p-10 w-full max-w-sm" style={{ border: "2px solid #C60C30" }}>
 
         <div className="mb-8 text-center">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <div className="w-3 h-3 rounded-full" style={{ background: "#C60C30" }} />
-            <span className="text-xs font-bold tracking-widest uppercase" style={{ color: "#646464" }}>
-              MED-EL
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <img src={`${import.meta.env.BASE_URL}medel-logo.png`} alt="MED-EL" className="h-8 w-auto" />
+            <span className="text-2xl font-bold tracking-widest uppercase" style={{ color: "#C60C30" }}>
+              MEDEL
             </span>
           </div>
-          <h1 className="text-2xl font-bold mb-1" style={{ color: "#C60C30" }}>
+          <h1 className="text-3xl font-bold mb-1" style={{ color: "#C60C30" }}>
             Device Tracker
           </h1>
           <p className="text-sm" style={{ color: "#979594" }}>

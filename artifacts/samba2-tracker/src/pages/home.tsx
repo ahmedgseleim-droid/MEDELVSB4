@@ -171,9 +171,12 @@ export default function Home() {
   return (
     <div className="container mx-auto py-8 px-4 max-w-[1600px]">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-primary">
-          MEDEL — Device Troubleshooting Tracker
-        </h1>
+        <div className="flex items-center gap-4">
+          <img src={`${import.meta.env.BASE_URL}medel-logo.png`} alt="MED-EL" className="h-12 w-auto" />
+          <h1 className="text-4xl font-bold tracking-tight" style={{ color: "#C60C30" }}>
+            MEDEL — Device Troubleshooting Tracker
+          </h1>
+        </div>
         <p className="text-muted-foreground mt-2">Patient Case Troubleshooting Log</p>
       </div>
 
