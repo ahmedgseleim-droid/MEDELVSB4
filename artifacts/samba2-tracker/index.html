@@ -1,177 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MED-EL Staff Portal &middot; Loading</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/x-icon" href="/favicon-new.ico?v=1" />
-<link rel="shortcut icon" href="/favicon-new.ico?v=1" />
-<link rel="alternate icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-<style>
-  :root{ --bg:#F6F8FB; --ink:#14171A; --crimson:#C01830; --crimson-deep:#8E0F22; --mute:#8A929B; --line:#E4E8ED; }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{ margin:0; background:var(--bg); color:var(--ink);
-    font-family:"IBM Plex Sans",system-ui,sans-serif;
-    display:grid; place-items:center; overflow:hidden; -webkit-font-smoothing:antialiased; }
-  .field{ position:fixed; inset:0;
-    background:repeating-linear-gradient(to bottom, transparent 0 47px, rgba(20,23,26,.03) 47px 48px);
-    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 78%);
-            mask-image:radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 78%);
-    pointer-events:none; }
-  .stage{position:relative; display:flex; flex-direction:column; align-items:center; padding:0 24px; text-align:center}
-  .loader{width:240px; height:240px; margin-bottom:20px}
-  .loader canvas{width:240px; height:240px; display:block}
-  .mark{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:30px; letter-spacing:.14em; margin:0 0 34px}
-  .mark .dash{color:var(--crimson)}
-  .bay{width:min(380px,80vw)}
-  .track{position:relative; height:3px; border-radius:99px; background:var(--line)}
-  .fill{position:absolute; inset:0 auto 0 0; width:0%; border-radius:99px;
-        background:linear-gradient(90deg,var(--crimson-deep),var(--crimson));
-        transition:width .35s cubic-bezier(.4,0,.2,1)}
-  .fill::after{content:""; position:absolute; right:-3px; top:50%; width:8px; height:8px;
-        margin-top:-4px; border-radius:50%; background:var(--crimson);
-        box-shadow:0 0 10px 1px rgba(192,24,48,.6)}
-  .readout{display:flex; align-items:center; gap:8px; margin-top:14px;
-        font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.08em;
-        text-transform:uppercase; color:var(--mute)}
-  .readout .tri{color:var(--crimson); font-size:9px; transform:translateY(-.5px)}
-  .readout .status{color:var(--ink); font-weight:500; white-space:nowrap}
-  .readout .leader{flex:1; min-width:12px; height:1px;
-        background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 6px)}
-  .readout .pct{color:var(--crimson); font-weight:500; font-variant-numeric:tabular-nums}
-</style>
-</head>
-<body>
-  <div class="field" aria-hidden="true"></div>
-  <main class="stage">
-    <div class="loader" aria-hidden="true"><canvas id="c" width="240" height="240"></canvas></div>
-    <div class="mark">MED<span class="dash">&#8209;</span>EL</div>
-    <div class="bay">
-      <div class="track"><div class="fill" id="fill"></div></div>
-      <div class="readout" role="status" aria-live="polite">
-        <span class="tri">&#9654;</span>
-        <span class="status" id="status">Initializing</span>
-        <span class="leader"></span>
-        <span class="pct" id="pct">0%</span>
-      </div>
-    </div>
-  </main>
-  <img id="src" alt="" style="display:none" src="data:image/png;base64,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">
-
-  <div id="root" style="display:none"></div>
-  <script type="module" src="/src/main.tsx"></script>
-
-<script>
-(function(){
-  var fillEl=document.getElementById('fill'), statusEl=document.getElementById('status'), pctEl=document.getElementById('pct');
-  var phases=[[0,'Initializing'],[22,'Connecting to Supabase'],[46,'Loading staff workspace'],
-              [70,'Syncing device records'],[90,'Finalizing session'],[100,'Ready']];
-  function phaseFor(p){var l=phases[0][1];for(var i=0;i<phases.length;i++){if(p>=phases[i][0])l=phases[i][1];}return l;}
-  window.setPortalProgress=function(p){ p=Math.max(0,Math.min(100,p));
-    fillEl.style.width=p+'%'; pctEl.textContent=Math.round(p)+'%'; statusEl.textContent=phaseFor(p); };
-  var p=0;
-  (function tick(){ var step=p<88?(Math.random()*7+3):(Math.random()*2+0.6);
-    p=Math.min(100,p+step); window.setPortalProgress(p);
-    if(p<100){setTimeout(tick,260+Math.random()*220);} else{setTimeout(function(){p=0;tick();},1400);} })();
-
-  var canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
-  var LW=240, LH=240, cx=LW/2, cy=LH/2, R=72;
-  var dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
-  canvas.width=LW*dpr; canvas.height=LH*dpr; ctx.scale(dpr,dpr);
-  ctx.globalAlpha=0.9;
-
-  var shpC=document.createElement('canvas'); shpC.width=LW; shpC.height=LH; var shp=shpC.getContext('2d');
-
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var particles=[], img=document.getElementById('src');
-  var DOT=1.15;
-
-  function sample(){
-    var S=128, off=document.createElement('canvas'); off.width=S; off.height=S;
-    var o=off.getContext('2d'); o.drawImage(img,0,0,S,S);
-    var d=o.getImageData(0,0,S,S).data, step=2;
-    for(var y=0;y<S;y+=step){ for(var x=0;x<S;x+=step){
-      var i=(y*S+x)*4, a=d[i+3];
-      if(a>60){ var hx=(x-S/2)/(S/2), hy=(y-S/2)/(S/2);
-        particles.push({ hx:hx*R, hy:hy*R, x:cx+hx*R*4, y:cy+hy*R*4, tx:cx+hx*R, ty:cy+hy*R,
-          col:'rgb('+d[i]+','+d[i+1]+','+d[i+2]+')', ease:0.08+Math.random()*0.05, ph:Math.random()*6.28 }); }
-    }}
-  }
-
-  var earPts=null;
-  function buildEar(){
-    shp.clearRect(0,0,LW,LH);
-    shp.font='158px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif';
-    shp.textAlign='center'; shp.textBaseline='middle';
-    shp.fillText('\uD83D\uDC42', cx, cy-4);
-    var d=shp.getImageData(0,0,LW,LH).data, pts=[];
-    for(var y=0;y<LH;y+=2){ for(var x=0;x<LW;x+=2){ if(d[(y*LW+x)*4+3]>40) pts.push([x,y]); } }
-    earPts=pts;
-  }
-
-  function toLogo(){ for(var k=0;k<particles.length;k++){ var q=particles[k]; q.tx=cx+q.hx; q.ty=cy+q.hy; } }
-  function toEar(){
-    if(!earPts||earPts.length<250){
-      var n=particles.length; for(var k=0;k<n;k++){ var q=particles[k]; var a=(k/n)*6.283; q.tx=cx+Math.cos(a)*88; q.ty=cy+Math.sin(a)*88; } return;
-    }
-    var n=particles.length, m=earPts.length;
-    for(var k=0;k<n;k++){ var pt=earPts[(k*m/n)|0]; var q=particles[k];
-      q.tx=pt[0]+(Math.random()*2-1); q.ty=pt[1]+(Math.random()*2-1); }
-  }
-  function toWave(){ var n=particles.length; for(var k=0;k<n;k++){ var f=k/n, q=particles[k];
-    q.tx=cx-104+f*208; q.ty=cy+Math.sin(f*Math.PI*4)*46 + (Math.random()*2-1)*2; } }
-
-  var states=[toLogo,toEar,toLogo,toWave], si=0;
-  function isLogo(){ return states[si]===toLogo; }
-  function schedule(){ setTimeout(function(){ si=(si+1)%states.length; states[si](); schedule(); }, isLogo()?1500:1950); }
-
-  var t0=performance.now();
-  function draw(){
-    ctx.clearRect(0,0,LW,LH);
-    var amp = isLogo() ? 0.12 : 0.7;
-    var t=(performance.now()-t0)/1000;
-    for(var k=0;k<particles.length;k++){
-      var q=particles[k];
-      q.x += (q.tx-q.x)*q.ease; q.y += (q.ty-q.y)*q.ease;
-      var jx=Math.sin(t*2.2+q.ph)*amp, jy=Math.cos(t*2.0+q.ph)*amp;
-      ctx.fillStyle=q.col;
-      ctx.beginPath(); ctx.arc(q.x+jx, q.y+jy, DOT, 0, 6.283); ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-
-  window._hideLoading = function() {
-    document.body.style.display = 'block';
-    document.body.style.overflow = 'visible';
-    var s = document.querySelector('.stage');
-    if (s) s.style.display = 'none';
-    var f = document.querySelector('.field');
-    if (f) f.style.display = 'none';
-    var r = document.getElementById('root');
-    if (r) r.style.display = '';
-  };
-
-  function start(){
-    sample(); buildEar(); toLogo();
-    if(reduce){
-      for(var k=0;k<particles.length;k++){ var q=particles[k]; q.x=q.tx; q.y=q.ty; }
-      ctx.clearRect(0,0,LW,LH);
-      for(var j=0;j<particles.length;j++){ var w=particles[j]; ctx.fillStyle=w.col; ctx.beginPath(); ctx.arc(w.x,w.y,DOT,0,6.283); ctx.fill(); }
-      return;
-    }
-    schedule();
-    requestAnimationFrame(draw);
-  }
-  if(img.complete) start(); else img.onload=start;
-})();
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>MEDEL-Admin Portal</title>
+    <meta name="description" content="MEDEL-Admin Portal — built on Replit. Update this description to reflect the app." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="MEDEL-Admin Portal" />
+    <meta property="og:description" content="MEDEL-Admin Portal — built on Replit. Update this description to reflect the app." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MEDEL-Admin Portal" />
+    <meta name="twitter:description" content="MEDEL-Admin Portal — built on Replit. Update this description to reflect the app." />
+    <link rel="icon" type="image/x-icon" href="/favicon-new.ico?v=1" />
+    <link rel="shortcut icon" href="/favicon-new.ico?v=1" />
+    <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

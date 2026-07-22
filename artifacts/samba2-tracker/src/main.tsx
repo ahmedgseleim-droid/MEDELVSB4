@@ -8,9 +8,3 @@ setBaseUrl(API_BASE_URL || null);
 setAuthTokenGetter(() => getStoredToken());
 
 createRoot(document.getElementById("root")!).render(<App />);
-
-setTimeout(() => {
-  if (typeof (window as any)._hideLoading === "function") {
-    (window as any)._hideLoading();
-  }
-}, 5000);
