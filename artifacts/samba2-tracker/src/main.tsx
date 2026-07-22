@@ -13,4 +13,4 @@ setTimeout(() => {
   if (typeof (window as any)._hideLoading === "function") {
     (window as any)._hideLoading();
   }
-}, 100);
+}, 5000);
