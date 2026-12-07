@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { eq, sql } from "drizzle-orm";
+import { asc, eq, sql } from "drizzle-orm";
 import { db, recordsTable } from "@workspace/db";
 import type { Request } from "express";
 import type { AuthUser } from "../middleware/requireAuth";
@@ -34,13 +34,14 @@ router.get("/records/mine", async (req, res): Promise<void> => {
   const records = await db
     .select()
     .from(recordsTable)
-    .where(eq(recordsTable.submittedBy, user.username));
+    .where(eq(recordsTable.submittedBy, user.username))
+    .orderBy(asc(recordsTable.id));
   res.json(ListRecordsResponse.parse(records.map(r => ({ ...r, createdAt: toISO(r.createdAt), firstResolvedAt: toISO(r.firstResolvedAt) }))));
 });
 
 // All records — admin only
 router.get("/records", requireAdmin, async (req, res): Promise<void> => {
-  const records = await db.select().from(recordsTable);
+  const records = await db.select().from(recordsTable).orderBy(asc(recordsTable.id));
   res.json(ListRecordsResponse.parse(records.map(r => ({ ...r, createdAt: toISO(r.createdAt), firstResolvedAt: toISO(r.firstResolvedAt) }))));
 });
 
